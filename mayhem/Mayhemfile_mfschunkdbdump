@@ -1,0 +1,9 @@
+project: savantenvs/moosefs
+target: mfschunkdbdump
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfschunkdbdump/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-afl/mfschunkserver/mfschunkdbdump @@
+    afl: true
+    timeout: 5

@@ -1,0 +1,9 @@
+project: savantenvs/moosefs
+target: mfsstatsdump
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsstatsdump/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-afl/mfsmaster/mfsstatsdump -f ucpu,scpu,delete,replicate -i @@
+    afl: true
+    timeout: 5

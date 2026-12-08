@@ -1,0 +1,11 @@
+project: savantenvs/moosefs
+target: mfsexports_cfg
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsexports_cfg/testsuite
+cmds:
+  # mfsmaster_exportsfuzz = mfsmaster + mayhem/harnesses/mfsexports_wrap.c: parses @@ as
+  # mfsexports.cfg with the master's own exports_init(), then exits.
+  - cmd: /mayhem/mayhem/build-afl/mfsmaster/mfsmaster_exportsfuzz @@
+    afl: true
+    timeout: 5

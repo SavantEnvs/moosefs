@@ -1,0 +1,9 @@
+project: savantenvs/moosefs
+target: mfsmetasearch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsmetasearch/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-afl/mfsmetatools/mfsmetasearch -e uid==0||chunkid>1 @@
+    afl: true
+    timeout: 5

@@ -1,0 +1,8 @@
+project: savantenvs/moosefs
+target: mfsnetdump
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsnetdump/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-afl/mfsnetdump/mfsnetdump -x -n -r @@
+    timeout: 5

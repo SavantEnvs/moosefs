@@ -1,0 +1,11 @@
+project: savantenvs/moosefs
+target: mfschunktool
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfschunktool/testsuite
+cmds:
+  # mfschunktool_fuzz = mfschunktool + mayhem/harnesses/mfschunktool_wrap.c, which stages @@
+  # under a valid chunk_<id>_<ver>.mfs name in /tmp before running upstream's main.
+  - cmd: /mayhem/mayhem/build-afl/mfschunkserver/mfschunktool_fuzz -x @@
+    afl: true
+    timeout: 5

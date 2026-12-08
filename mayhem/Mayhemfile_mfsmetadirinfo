@@ -1,0 +1,9 @@
+project: savantenvs/moosefs
+target: mfsmetadirinfo
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsmetadirinfo/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build-afl/mfsmetatools/mfsmetadirinfo -f J @@ /
+    afl: true
+    timeout: 5

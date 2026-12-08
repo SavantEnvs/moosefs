@@ -1,0 +1,10 @@
+project: savantenvs/moosefs
+target: mfsmaster_restore
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mfsmaster_restore/testsuite
+cmds:
+  # mfsmaster_restorefuzz = mfsmaster + mayhem/harnesses/mfsmaster_restore_wrap.c, which copies @@
+  # to a /tmp DATA_PATH as metadata.mfs and runs upstream's `mfsmaster -c <cfg> -f restore`.
+  - cmd: /mayhem/mayhem/build-afl/mfsmaster/mfsmaster_restorefuzz @@
+    timeout: 10

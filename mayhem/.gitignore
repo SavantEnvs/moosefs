@@ -1,0 +1,5 @@
+# out-of-tree autotools builds and harness binaries made by mayhem/build.sh (removed by `git clean -ffdX`)
+/build-afl/
+/build-test/
+/bin/
+/*.o
